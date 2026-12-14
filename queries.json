@@ -1,0 +1,45 @@
+[
+  {
+    "name": "Upcoming booked slots",
+    "sql": "SELECT d.name,a.slot,p.alias FROM appointments a JOIN doctors d ON d.id=a.doctor_id JOIN patients p ON p.id=a.patient_id WHERE a.status='booked' ORDER BY a.slot",
+    "expected": [
+      [
+        "Doctor A",
+        "2026-01-02 10:00",
+        "Sample 02"
+      ]
+    ]
+  },
+  {
+    "name": "Appointment counts",
+    "sql": "SELECT status,COUNT(*) FROM appointments GROUP BY status ORDER BY status",
+    "expected": [
+      [
+        "booked",
+        1
+      ],
+      [
+        "cancelled",
+        1
+      ],
+      [
+        "completed",
+        1
+      ]
+    ]
+  },
+  {
+    "name": "Doctor completed totals",
+    "sql": "SELECT d.name,COUNT(a.id) FROM doctors d LEFT JOIN appointments a ON a.doctor_id=d.id AND a.status='completed' GROUP BY d.id ORDER BY d.id",
+    "expected": [
+      [
+        "Doctor A",
+        1
+      ],
+      [
+        "Doctor B",
+        0
+      ]
+    ]
+  }
+]
